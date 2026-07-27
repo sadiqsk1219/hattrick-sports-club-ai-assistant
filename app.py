@@ -5,7 +5,13 @@ import streamlit.components.v1 as components
 
 from config import APP_TITLE
 from rag.chatbot import answer_question
-from rag.vector_store import open_vector_store, vector_store_exists
+from rag.vector_store import (
+    open_vector_store,
+    vector_store_exists,
+    create_vector_store,
+)
+
+from rag.document_loader import read_txt
 
 
 # -------------------------------------------------
@@ -173,7 +179,13 @@ def load_vector_store():
     if vector_store_exists():
         return open_vector_store()
 
-    return None
+    knowledge_file = Path(__file__).resolve().parent / "hattrick_sports_club_knowledge_base.txt"
+
+    documents = read_txt(knowledge_file)
+
+    create_vector_store(documents)
+
+    return open_vector_store()
 
 
 vector_store = load_vector_store()
