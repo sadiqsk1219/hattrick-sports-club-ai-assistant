@@ -20,7 +20,7 @@ RETRIEVAL_K = 4
 
 # Model settings
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-GROQ_MODEL_NAME = "llama-3.1-8b-instant"
+GROQ_MODEL_NAME = "openai/gpt-oss-20b"
 
 
 # Chroma settings
