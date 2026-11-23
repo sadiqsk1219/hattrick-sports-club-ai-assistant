@@ -1,4 +1,5 @@
 import shutil
+from functools import lru_cache
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
@@ -13,7 +14,7 @@ from config import (
     VECTOR_DIR,
 )
 
-
+@lru_cache(maxsize=1)
 def get_embeddings() -> HuggingFaceEmbeddings:
     return HuggingFaceEmbeddings(
         model_name=EMBEDDING_MODEL_NAME,

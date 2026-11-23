@@ -19,7 +19,7 @@ from rag.document_loader import read_txt
 # -------------------------------------------------
 
 st.set_page_config(
-    page_title=APP_TITLE,
+    page_title="Hattrick Sports Club",
     page_icon="🏸",
     layout="wide",
     initial_sidebar_state="expanded",
